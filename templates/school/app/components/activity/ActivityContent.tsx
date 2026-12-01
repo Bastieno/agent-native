@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Typeset } from "../Typeset";
 import {
   Collapsible,
   CollapsibleContent,
@@ -175,7 +176,9 @@ function Question({
                     <span className="text-muted-foreground">
                       {String.fromCharCode(65 + i)}.
                     </span>
-                    <span>{opt}</span>
+                    <span>
+                      <Typeset>{opt}</Typeset>
+                    </span>
                   </li>
                 ))}
               </ul>

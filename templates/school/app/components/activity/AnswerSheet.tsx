@@ -1,4 +1,5 @@
 import { Input } from "@/components/ui/input";
+import { Typeset } from "../Typeset";
 import { Textarea } from "@/components/ui/textarea";
 import { Markdown } from "@/components/Markdown";
 
@@ -70,7 +71,9 @@ export function AnswerSheet({
                         onChange={() => onChange(i, letter)}
                       />
                       <span className="text-muted-foreground">{letter}.</span>
-                      <span className="min-w-0">{option}</span>
+                      <span className="min-w-0">
+                        <Typeset>{option}</Typeset>
+                      </span>
                     </label>
                   );
                 })}

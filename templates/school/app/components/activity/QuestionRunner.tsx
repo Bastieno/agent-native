@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Typeset } from "../Typeset";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { agentNativePath } from "@agent-native/core/client";
 import { Button } from "@/components/ui/button";
@@ -266,7 +267,9 @@ export function QuestionRunner({
                   >
                     {String.fromCharCode(65 + i)}
                   </span>
-                  <span className="min-w-0">{option}</span>
+                  <span className="min-w-0">
+                    <Typeset>{option}</Typeset>
+                  </span>
                 </button>
               );
             })}

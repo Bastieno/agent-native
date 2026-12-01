@@ -1,4 +1,5 @@
 import { IconCheck, IconX } from "@tabler/icons-react";
+import { Typeset } from "../Typeset";
 import { Markdown } from "@/components/Markdown";
 
 type ReviewQuestion = {
@@ -154,7 +155,9 @@ function ChoiceAnswer({
             }`}
           >
             <span className="text-muted-foreground">{letter}.</span>
-            <span className="min-w-0 flex-1">{option}</span>
+            <span className="min-w-0 flex-1">
+              <Typeset>{option}</Typeset>
+            </span>
             {isChosen ? (
               <span className="shrink-0 text-xs text-muted-foreground">
                 {isRight ? "Your answer, correct" : "Your answer"}
