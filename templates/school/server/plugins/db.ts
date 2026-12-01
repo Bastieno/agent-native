@@ -1082,6 +1082,13 @@ const migrations = runMigrations(
       version: 120,
       sql: `CREATE INDEX IF NOT EXISTS operator_login_codes_email_idx ON operator_login_codes (email, created_at)`,
     },
+    // One account serves every school a person belongs to, so the name on it
+    // is shared. A school that invited someone under a different name keeps
+    // that name here, for its own screens, without touching the account.
+    {
+      version: 121,
+      sql: `ALTER TABLE school_profiles ADD COLUMN display_name TEXT`,
+    },
   ],
   { table: "school_migrations" },
 );

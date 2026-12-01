@@ -12,7 +12,11 @@ import { getOrgSetting, putOrgSetting } from "@agent-native/core/settings";
 import { getOrgContext } from "@agent-native/core/org";
 import { nanoid } from "nanoid";
 import { putUserSetting } from "@agent-native/core/settings";
-import { applyInvitedName } from "../lib/user-names.js";
+import {
+  applyInvitedName,
+  profileDisplayName,
+  setProfileDisplayName,
+} from "../lib/user-names.js";
 import { withOrgSettingLock } from "../lib/org-setting-lock.js";
 import {
   accessWithoutProfile,
@@ -150,6 +154,7 @@ async function activateInvite(
   });
   await ensureSchoolMembership(db, orgId, email);
   await applyInvitedName(db, userId, email, match.name);
+  await setProfileDisplayName(userId, orgId, match.name);
   if (kind === "student") {
     // Create student academic record, carrying whatever the invitation knew.
     //
@@ -301,6 +306,12 @@ export const getSessionInfo = defineEventHandler(async (event) => {
     } catch {
       // A greeting is not worth failing the session over.
     }
+  }
+
+  // This school's own name for them, when it invited them under one that
+  // differs from the name on their account.
+  if (profile && session.userId) {
+    name = (await profileDisplayName(session.userId, profile.schoolId)) ?? name;
   }
 
   return {

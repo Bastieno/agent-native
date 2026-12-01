@@ -7,6 +7,7 @@ import {
   type CreditStatus,
   type LedgerEntry,
 } from "../credits.js";
+import { getOrgSetting } from "@agent-native/core/settings";
 import { rowsOf } from "../raw-sql.js";
 
 export interface OperatorSchool {
@@ -14,6 +15,8 @@ export interface OperatorSchool {
   name: string;
   host: string | null;
   head: string | null;
+  /** The name the head was invited under, when the operator typed one. */
+  headName: string | null;
   mode: "managed" | "byo" | "none";
   credits: number;
   staffRequests: number;
@@ -47,7 +50,13 @@ async function spentCc(schoolId: string, days: number): Promise<number> {
 }
 
 function describe(
-  base: { id: string; name: string; host: string | null; head: string | null },
+  base: {
+    id: string;
+    name: string;
+    host: string | null;
+    head: string | null;
+    headName: string | null;
+  },
   status: CreditStatus,
   spent30Cc: number,
 ): OperatorSchool {
@@ -65,6 +74,39 @@ function describe(
     low: status.low,
     out: status.out,
   };
+}
+
+/**
+ * The head's name: what the operator typed when creating the school, else the
+ * name on a still-pending invitation, else the name on their account.
+ */
+async function headNameOf(
+  schoolId: string,
+  headEmail: string | null,
+): Promise<string | null> {
+  const saved = await getOrgSetting(schoolId, "head-name").catch(() => null);
+  const typed =
+    typeof (saved as any)?.name === "string" ? (saved as any).name : "";
+  if (typed.trim()) return typed.trim();
+  if (!headEmail) return null;
+  const pending = await getOrgSetting(schoolId, "pending-staff-invites").catch(
+    () => null,
+  );
+  const list = Array.isArray(pending)
+    ? pending
+    : ((pending as any)?.value ?? []);
+  const invite = Array.isArray(list)
+    ? list.find(
+        (i: any) =>
+          String(i?.email ?? "").toLowerCase() === headEmail.toLowerCase(),
+      )
+    : null;
+  if (typeof invite?.name === "string" && invite.name.trim())
+    return invite.name.trim();
+  const [user] = await rowsOf<{ name: string | null }>(
+    sql`SELECT name FROM "user" WHERE LOWER(email) = ${headEmail.toLowerCase()} LIMIT 1`,
+  ).catch(() => []);
+  return user?.name?.trim() || null;
 }
 
 export async function listSchools(): Promise<OperatorSchool[]> {
@@ -97,6 +139,7 @@ export async function listSchools(): Promise<OperatorSchool[]> {
           name: o.name,
           host: hostOf.get(o.id) ?? null,
           head: headOf.get(o.id) ?? null,
+          headName: await headNameOf(o.id, headOf.get(o.id) ?? null),
         },
         status,
         spent,
@@ -134,6 +177,7 @@ export async function schoolDetail(id: string): Promise<{
         name: all[0].name,
         host: host?.host ?? null,
         head: owner?.email ?? null,
+        headName: await headNameOf(id, owner?.email ?? null),
       },
       status,
       spent,

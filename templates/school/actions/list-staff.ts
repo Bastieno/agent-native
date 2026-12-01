@@ -44,7 +44,7 @@ export default defineAction({
         return {
           ...p,
           email: userRow?.email ?? null,
-          name: userRow?.name ?? null,
+          name: p.displayName?.trim() || userRow?.name || null,
         };
       }),
     );

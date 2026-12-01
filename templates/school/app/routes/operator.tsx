@@ -43,6 +43,7 @@ interface School {
   name: string;
   host: string | null;
   head: string | null;
+  headName: string | null;
   mode: "managed" | "byo" | "none";
   credits: number;
   staffRequests: number;
@@ -541,7 +542,9 @@ function SchoolSheet({
           <SheetTitle>{s?.name ?? "School"}</SheetTitle>
           <SheetDescription>
             {s?.host ?? "no address"}
-            {s?.head ? ` - head: ${s.head}` : ""}
+            {s?.head
+              ? ` - head: ${s.headName ? `${s.headName}, ` : ""}${s.head}`
+              : ""}
           </SheetDescription>
         </SheetHeader>
 

@@ -119,6 +119,10 @@ export async function provisionSchool(
   }
 
   const org = await createOrganization(name, headEmail, "owner");
+  // The head's name as the operator typed it, for the operator's own view: an
+  // existing account keeps the name it already has.
+  if (headName)
+    await putOrgSetting(org.id, "head-name", { name: headName } as any);
   await putOrgSetting(org.id, "pending-staff-invites", [
     {
       id: nanoid(),

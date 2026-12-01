@@ -9,7 +9,10 @@ import { sql } from "drizzle-orm";
 import { z } from "zod";
 import { ensureAgentSettings } from "../server/lib/agent-settings-store.js";
 import { withOrgSettingLock } from "../server/lib/org-setting-lock.js";
-import { applyInvitedName } from "../server/lib/user-names.js";
+import {
+  applyInvitedName,
+  setProfileDisplayName,
+} from "../server/lib/user-names.js";
 import { mayRunSetup, orgRoleFor } from "../server/lib/school-access.js";
 import { rowOf } from "../server/lib/raw-sql.js";
 
@@ -128,6 +131,7 @@ export default defineAction({
       );
       if (!mine) return;
       await applyInvitedName(db, userId, userEmail, mine.name);
+      await setProfileDisplayName(userId, orgId, mine.name);
       await putOrgSetting(
         orgId,
         "pending-staff-invites",

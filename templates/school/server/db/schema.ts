@@ -15,6 +15,7 @@ export const schoolProfiles = table("school_profiles", {
   schoolId: text("school_id").notNull(), // = orgId from framework
   schoolRole: text("school_role").notNull(), // school_admin | teacher | subject_coordinator | student
   subjectSpecialization: text("subject_specialization"), // for teachers
+  displayName: text("display_name"), // the name this school invited them under
   status: text("status").notNull().default("active"), // active | suspended
   joinedAt: text("joined_at").notNull().default(now()),
   createdAt: text("created_at").notNull().default(now()),

@@ -90,3 +90,40 @@ export async function applyInvitedName(
     // A name is worth having, not worth failing a sign-in for.
   }
 }
+
+/**
+ * Keep the name a school invited someone under on their profile in that
+ * school. An account is shared by every school a person belongs to, so an
+ * existing account's name is never overwritten; this school's screens read the
+ * name it was given instead.
+ */
+export async function setProfileDisplayName(
+  userId: string,
+  schoolId: string,
+  invitedName: unknown,
+): Promise<void> {
+  const name = typeof invitedName === "string" ? invitedName.trim() : "";
+  if (!name) return;
+  try {
+    await runSql(
+      sql`UPDATE school_profiles SET display_name = ${name} WHERE user_id = ${userId} AND school_id = ${schoolId}`,
+    );
+  } catch {
+    // A name is worth having, not worth failing a sign-in for.
+  }
+}
+
+/** The name a school knows someone by, when it differs from their account's. */
+export async function profileDisplayName(
+  userId: string,
+  schoolId: string,
+): Promise<string | null> {
+  try {
+    const row = (await rowOf(
+      sql`SELECT display_name FROM school_profiles WHERE user_id = ${userId} AND school_id = ${schoolId} LIMIT 1`,
+    )) as { display_name: string | null } | undefined;
+    return row?.display_name?.trim() || null;
+  } catch {
+    return null;
+  }
+}
