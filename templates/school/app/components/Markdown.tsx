@@ -3,6 +3,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { remarkBindUnits } from "@/components/remark-bind-units";
+import { remarkUprightChemistry } from "@/components/remark-upright-chemistry";
 import "katex/contrib/mhchem";
 import "katex/dist/katex.min.css";
 import { cn } from "@/lib/utils";
@@ -81,7 +82,12 @@ export function Markdown({
       )}
     >
       <ReactMarkdown
-        remarkPlugins={[remarkGfm, remarkMath, remarkBindUnits]}
+        remarkPlugins={[
+          remarkGfm,
+          remarkMath,
+          remarkUprightChemistry,
+          remarkBindUnits,
+        ]}
         rehypePlugins={[rehypeKatex]}
       >
         {children}

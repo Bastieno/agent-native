@@ -2,6 +2,7 @@ import katex from "katex";
 import "katex/contrib/mhchem";
 import "katex/dist/katex.min.css";
 import { bindUnits } from "@shared/bind-units";
+import { uprightChemistry } from "@shared/chemistry";
 
 /**
  * Plain text with `$...$` spans written as notation.
@@ -28,7 +29,7 @@ export function Typeset({ children }: { children: string | null | undefined }) {
         key={at}
         // KaTeX escapes what it is given and does not emit script or raw HTML.
         dangerouslySetInnerHTML={{
-          __html: katex.renderToString(match[1], {
+          __html: katex.renderToString(uprightChemistry(match[1]), {
             throwOnError: false,
             trust: false,
           }),
