@@ -25,6 +25,7 @@
     "check:suggestions": "tsx test/suggestions.check.ts",
     "check:readiness": "tsx test/readiness.check.ts",
     "check:colour": "tsx test/theme-colour.check.ts",
+    "check:routing": "tsx test/turn-routing.check.ts",
     "journey:mcp-setup": "tsx test/sim/run-mcp-setup.ts",
     "journey:agent-access": "tsx test/sim/run-agent-access.ts",
     "journey:access": "tsx test/sim/run-access.ts",
