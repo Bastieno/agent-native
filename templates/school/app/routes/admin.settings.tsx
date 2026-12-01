@@ -316,9 +316,9 @@ export default function AdminSettings() {
                 {config.gradingScale.levels.map((level) => (
                   <div
                     key={level.grade}
-                    className="flex items-center justify-between text-sm"
+                    className="grid grid-cols-[2rem_9.5rem_1fr_auto] items-center gap-x-3 text-sm"
                   >
-                    <span className="font-medium w-8">{level.grade}</span>
+                    <span className="font-medium">{level.grade}</span>
                     <span className="text-muted-foreground">
                       {level.min}% – {level.max}%
                     </span>
@@ -327,6 +327,7 @@ export default function AdminSettings() {
                         {level.label}
                       </span>
                     )}
+                    {!level.label && <span />}
                     {typeof level.points === "number" && (
                       <span className="text-muted-foreground text-xs w-14 text-right">
                         {level.points.toFixed(1)} pts
