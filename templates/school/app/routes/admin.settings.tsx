@@ -312,11 +312,11 @@ export default function AdminSettings() {
                 <h3 className="text-sm font-medium">Grading Scale</h3>
                 <Badge variant="outline">{config.gradingScale.type}</Badge>
               </div>
-              <div className="space-y-1">
+              <div className="space-y-3 py-1">
                 {config.gradingScale.levels.map((level) => (
                   <div
                     key={level.grade}
-                    className="grid grid-cols-[2rem_9.5rem_1fr_auto] items-center gap-x-3 text-sm"
+                    className="grid grid-cols-[2.5rem_11rem_1fr_auto] items-center gap-x-6 text-sm"
                   >
                     <span className="font-medium">{level.grade}</span>
                     <span className="text-muted-foreground">
