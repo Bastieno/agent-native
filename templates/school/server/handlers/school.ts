@@ -256,7 +256,17 @@ export const getSessionInfo = defineEventHandler(async (event) => {
     const mine = await rowsOf<{ org_id: string }>(
       sql`SELECT org_id FROM org_members WHERE LOWER(email) = ${session.email.toLowerCase()}`,
     );
-    if (mine.length > 0 && !mine.some((m) => m.org_id === hostOrgId)) {
+    // A member of other schools is turned away here, unless this school has
+    // invited them: that invitation is how they join a second school.
+    const invitedHere =
+      mine.length > 0 &&
+      !mine.some((m) => m.org_id === hostOrgId) &&
+      !!(await findPendingInvite(session.email, [hostOrgId]));
+    if (
+      mine.length > 0 &&
+      !mine.some((m) => m.org_id === hostOrgId) &&
+      !invitedHere
+    ) {
       return {
         user: { id: session.userId, email: session.email, name: null },
         schoolRole: null,
