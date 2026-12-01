@@ -1,4 +1,5 @@
 import { httpError } from "@/lib/http-error";
+import { displayAddress } from "@shared/student-id";
 import { useQuery } from "@tanstack/react-query";
 import { useUrlTab } from "@/hooks/use-url-tab";
 import { agentNativePath } from "@agent-native/core/client";
@@ -163,7 +164,7 @@ export default function TeacherStudents() {
                 >
                   <p className="truncate text-sm font-medium">{s.name}</p>
                   <p className="truncate text-xs text-muted-foreground">
-                    {s.email}
+                    {displayAddress(s.email)}
                   </p>
                   <p className="mt-0.5 truncate text-xs text-muted-foreground">
                     {s.className ?? "—"}
@@ -218,7 +219,7 @@ export default function TeacherStudents() {
                       >
                         <p className="font-medium">{s.name}</p>
                         <p className="text-xs text-muted-foreground">
-                          {s.email}
+                          {displayAddress(s.email)}
                         </p>
                         {/* The Class column returns from sm up. */}
                         <p className="text-xs text-muted-foreground sm:hidden">

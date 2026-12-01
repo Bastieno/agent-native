@@ -1,4 +1,5 @@
 import { httpError } from "@/lib/http-error";
+import { displayAddress } from "@shared/student-id";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useUrlTab } from "@/hooks/use-url-tab";
 import { agentNativePath } from "@agent-native/core/client";
@@ -402,7 +403,9 @@ export default function AdminStudents() {
                   {student.name ?? student.email ?? student.userId}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {student.email && student.name ? student.email : null}
+                  {student.email && student.name
+                    ? displayAddress(student.email)
+                    : null}
                   {student.admissionNumber
                     ? ` · ${student.admissionNumber}`
                     : null}
