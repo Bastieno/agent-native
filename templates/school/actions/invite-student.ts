@@ -1,5 +1,9 @@
 import { recordStudentInvite } from "../server/lib/student-invite.js";
-import { inviteLink, schoolAppUrl } from "../server/lib/school-host.js";
+import {
+  accountExists,
+  inviteLink,
+  schoolAppUrl,
+} from "../server/lib/school-host.js";
 import { defineAction } from "@agent-native/core";
 import { currentAccess } from "@agent-native/core/sharing";
 import { putOrgSetting, getOrgSetting } from "@agent-native/core/settings";
@@ -83,7 +87,10 @@ export default defineAction({
     } | null;
     const schoolName = schoolConfig?.name ?? "your school";
     const appUrl = await schoolAppUrl(orgId, getAppProductionUrl());
-    const link = inviteLink(appUrl, email);
+    // An address that already has an account (at another school) is sent to
+    // Sign in; Create account would only answer "user already exists".
+    const existingAccount = await accountExists(email);
+    const link = inviteLink(appUrl, email, existingAccount);
     const emailConfigured = isEmailConfigured();
 
     let emailSent = false;
@@ -101,7 +108,9 @@ export default defineAction({
           heading: `You've been invited to join ${schoolName}`,
           paragraphs: [
             `${emailStrong(schoolName)} has invited you to join as a student.`,
-            `Create your account with ${emailStrong(email)} to accept. That address is how the invitation reaches you, so use it exactly.`,
+            existingAccount
+              ? `Sign in with ${emailStrong(email)}, the account you already have, to accept. That address is how the invitation reaches you.`
+              : `Create your account with ${emailStrong(email)} to accept. That address is how the invitation reaches you, so use it exactly.`,
           ],
           cta: { label: "Accept invitation", url: link },
           footer: `${
