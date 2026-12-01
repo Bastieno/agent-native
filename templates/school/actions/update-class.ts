@@ -213,6 +213,12 @@ export default defineAction({
           teacherUserId: args.primaryTeacherUserId,
           role: "primary",
         });
+      } else {
+        // Already on the class as support or observer: now the main teacher.
+        await db
+          .update(schema.classTeachers)
+          .set({ role: "primary" })
+          .where(eq(schema.classTeachers.id, existing.id));
       }
     }
 

@@ -55,6 +55,7 @@ const PEOPLE_AND_CLASSES = [
   "list-password-resets",
   "list-classes",
   "create-class",
+  "update-class",
   "add-teacher-to-class",
   "bulk-enroll-students",
   "list-arms",

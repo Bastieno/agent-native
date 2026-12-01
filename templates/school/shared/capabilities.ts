@@ -217,6 +217,7 @@ export const CAPABILITIES: Capability[] = [
       "Open Staff and press Invite, or ask the assistant to invite someone with their name and role.",
       "They sign in with the address you used. Their account is created then.",
       "Only after they have signed in can you give them classes.",
+      "Give a class its main teacher, or a supporting one; naming someone already on the class changes their part rather than adding them twice.",
     ],
     where: { admin: "/admin/staff" },
     actions: [
@@ -225,6 +226,7 @@ export const CAPABILITIES: Capability[] = [
       "cancel-staff-invite",
       "update-staff-role",
       "add-teacher-to-class",
+      "update-class",
     ],
     keywords: [
       "invite",
